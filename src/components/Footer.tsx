@@ -1,9 +1,104 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Coffee, MapPin, Phone, ArrowUp, Lock } from "lucide-react";
 import InstagramIcon from "./icons/InstagramIcon";
 import { CAFE_INFO } from "@/data/menuData";
+
+const NudgeFooter = dynamic(() => import("./NudgeFooter"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full aspect-[2.6] flex items-center justify-center">
+      <span className="font-serif text-6xl sm:text-8xl md:text-9xl text-cream/30 font-bold tracking-tight">
+        CAFE FACE
+      </span>
+    </div>
+  ),
+});
+
+const CAFE_DECORATIONS = [
+  {
+    name: "Fresh Roast",
+    kind: "badge",
+    text: "FRESH\nROAST\nDAILY",
+    color: "#C47A43", // Caramel accent
+    ink: "#FFF9F2", // Cream
+    x: 8,
+    y: 70,
+    size: 10,
+    rotation: -12,
+    layer: "front",
+    mobileX: 10,
+    mobileY: 66,
+    mobileSize: 16,
+    response: 1.15,
+  },
+  {
+    name: "Selly Oak",
+    kind: "badge",
+    text: "SELLY\nOAK\nBIRMINGHAM",
+    color: "#A65F38", // Terracotta
+    ink: "#FFF9F2", // Cream
+    x: 24,
+    y: 26,
+    size: 9.5,
+    rotation: 10,
+    layer: "front",
+    mobileX: 20,
+    mobileY: 22,
+    mobileSize: 15,
+    response: 1.2,
+  },
+  {
+    name: "Good Moments",
+    kind: "badge",
+    text: "GOOD\nCOFFEE.\nBETTER VIBES.",
+    color: "#E0CEBC", // Warm Latte
+    ink: "#492512", // Espresso
+    x: 48,
+    y: 24,
+    size: 10,
+    rotation: -6,
+    layer: "front",
+    mobileX: 50,
+    mobileY: 20,
+    mobileSize: 16,
+    response: 1.1,
+  },
+  {
+    name: "Slow Down",
+    kind: "badge",
+    text: "SLOW DOWN\nSIP SLOW",
+    color: "#D49B55", // Golden Honey
+    ink: "#29180F", // Dark Espresso
+    x: 74,
+    y: 28,
+    size: 9,
+    rotation: 12,
+    layer: "front",
+    mobileX: 76,
+    mobileY: 24,
+    mobileSize: 15,
+    response: 1.25,
+  },
+  {
+    name: "Est 2020",
+    kind: "badge",
+    text: "EST.\n2020",
+    color: "#FFF9F2", // Vanilla Cream
+    ink: "#492512", // Espresso
+    x: 91,
+    y: 66,
+    size: 9,
+    rotation: -10,
+    layer: "front",
+    mobileX: 88,
+    mobileY: 62,
+    mobileSize: 15,
+    response: 1.1,
+  },
+];
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -155,14 +250,31 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized Brand Display Typography (As specified in prompt Section 13) */}
-        <div className="py-12 border-t border-latte/20 text-center select-none">
-          <p className="font-hand text-2xl sm:text-3xl lg:text-4xl text-terracotta mb-2">
+        {/* Interactive NudgeFooter Brand Display Typography */}
+        <div className="pt-8 pb-4 border-t border-latte/20 select-none">
+          <p className="font-hand text-2xl sm:text-3xl lg:text-4xl text-center text-terracotta mb-2">
             Handcrafted in Selly Oak
           </p>
-          <h2 className="font-serif text-6xl sm:text-8xl md:text-9xl lg:text-[140px] font-normal tracking-tight text-cream/20 leading-none">
-            CAFE FACE
-          </h2>
+          <div className="w-full max-w-6xl mx-auto overflow-visible">
+            <NudgeFooter
+              wordmark="CAFE FACE"
+              color="#FFF9F2"
+              font={{
+                fontFamily: "var(--font-dm-serif, 'DM Serif Display'), Georgia, serif",
+                fontWeight: 700,
+                letterSpacing: "-0.035em",
+              }}
+              decorations={CAFE_DECORATIONS}
+              shadow={true}
+              aspectRatio={2.6}
+              mobileRatio={1.65}
+              radius={200}
+              distance={125}
+              stiffness={115}
+              damping={16}
+              twist={18}
+            />
+          </div>
         </div>
 
         {/* Bottom Legal, Staff Link & Copyright */}
