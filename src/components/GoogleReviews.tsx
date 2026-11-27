@@ -1,7 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Star, MessageSquareHeart, ExternalLink } from "lucide-react";
-import Pinfold from "./Pinfold";
+
+// Client-only dynamic import to prevent any SSR hydration mismatch with Framer physics & noise textures
+const Pinfold = dynamic(() => import("./Pinfold"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center bg-[#F4EBE1] rounded-3xl">
+      <div className="text-[#492512]/50 font-serif text-lg tracking-wide animate-pulse">
+        Loading Reviews Wall...
+      </div>
+    </div>
+  ),
+});
 
 const GOOGLE_REVIEWS = [
   {
@@ -184,3 +196,4 @@ export default function GoogleReviews() {
     </section>
   );
 }
+
